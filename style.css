@@ -1,76 +1,134 @@
-.outfit-regular {
-  font-family: "Outfit", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 600;
-  font-style: normal;
-}
-
-.outfit-regular2 {
-  font-family: "Outfit", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 300;
-  font-style: normal;
-}
-.outfit-regular3 {
-  font-family: "Outfit", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-}
+/* Global font */
 body {
-    background-color: hsl(217, 54%, 11%);
-}
-.card {
-    background-color: hsl(216, 50%, 16%);
-    width: 360px;
-    height: 580px;
-    margin-left: 500px;
-    border-radius: 15px;
-}
-.equilibrium {
-    width: 300px;
-    height: 300px;
-    margin-top: 25px;
-    margin-left: 30px;
-    border-radius: 15px;
-}
-h2 {
-    color: white;
-    margin-left: 28px;
-}
-p {
-    color: hsl(215, 51%, 70%);
-    font-size: 18px;
-    margin-left: 28px;
-}
-h3 {
-    color: hsl(178, 100%, 50%);
-    margin-left: 28px;
-}
-.clock {
-    margin-left: 80px;
-}
-span {
-    color: hsl(215, 51%, 70%);
-    margin-left: 4px;
-}
-p3 {
-    color: hsl(215, 51%, 70%);
-    margin-left: 85px;
-}
-.avatar {
-    width: 40px;
-    margin-top: 5px;
-    margin-left: 25px;
-}
-.footer {
-    margin-top: -30px;
-}
-span2 {
-    color: white;
-}
-hr {
-    color: hsl(215, 32%, 27%);
-    width: 300px;
+  font-family: "Outfit", sans-serif;
+  background-color: hsl(217, 54%, 11%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
 }
 
+/* Card container */
+.card {
+  background-color: hsl(216, 50%, 16%);
+  border-radius: 15px;
+  padding: 20px;
+  max-width: 350px;
+  width: 90%;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Image container (for overlay effect) */
+.image-container {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.equilibrium {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: hsla(178, 100%, 50%, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.view-icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* Headings & text */
+h2 {
+  color: white;
+  margin: 15px 0 10px;
+  font-weight: 600;
+}
+
+p {
+  color: hsl(215, 51%, 70%);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Price & time info */
+.price-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.price {
+  color: hsl(178, 100%, 50%);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.time {
+  color: hsl(215, 51%, 70%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.avatar {
+  width: 35px;
+  border: 1px solid white;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.footer p {
+  color: hsl(215, 51%, 70%);
+  font-size: 14px;
+}
+
+.footer .creator {
+  color: white;
+  font-weight: 400;
+}
+
+/* Divider */
+hr {
+  border: none;
+  border-top: 1px solid hsl(215, 32%, 27%);
+  margin: 20px 0;
+}
+
+/* 📱 Mobile Responsiveness */
+@media (max-width: 400px) {
+  .card {
+    padding: 15px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  p {
+    font-size: 14px;
+  }
+}

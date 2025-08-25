@@ -2,37 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
-
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Preview Card</title>
   <link rel="stylesheet" href="style.css">
-  <title>Frontend Mentor | NFT preview card component</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 14px; text-align: center; margin-top: 20px; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="card">
-    <img src="images/image-equilibrium.jpg" alt="" class="equilibrium">
- <h2 class="outfit-regular"> Equilibrium #3429</h2>
-
-  <p class="outfit-regular2">Our Equilibrium collection promotes balance and calm.</p>
-
- <h3 class="outfit-regular"> <img src="./images/icon-ethereum.svg" alt=""> 0.041 ETH <img src="./images/icon-clock.svg" alt="" class="clock"> <span class="outfit-regular2"> 3 days left</span></h3>
-   
-  <hr>
-   
-  <img src="images/image-avatar.png" alt="" class="avatar">  
-  <div class="footer">
-  <p3 class="outfit-regular2">Creation of <span2 class="outfit-regular3">Jules Wyvern</span2></p3>
+    <!-- Image wrapper for hover effect -->
+    <div class="image-container">
+      <img src="images/image-equilibrium.jpg" alt="Equilibrium NFT" class="equilibrium">
+      <!-- Overlay added for hover effect -->
+      <div class="overlay">
+        <img src="images/icon-view.svg" alt="View Icon" class="view-icon">
       </div>
+    </div>
+
+    <h2>Equilibrium #3429</h2>
+    <p>Our Equilibrium collection promotes balance and calm.</p>
+
+    <div class="price-time">
+      <span class="price"><img src="./images/icon-ethereum.svg" alt=""> 0.041 ETH</span>
+      <span class="time"><img src="./images/icon-clock.svg" alt=""><span id="countdown"></span></span>
+    </div>
+
+    <hr>
+
+    <div class="footer">
+      <img src="images/image-avatar.png" alt="Avatar" class="avatar">
+      <p>Creation of <span class="creator">Jules Wyvern</span></p>
+    </div>
   </div>
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="https://github.com/Jasmine-tech74">Tim-Kolawole Jasmine</a>.
-  </div>
+
+  <!-- JavaScript for hover effect -->
+  <script>
+    // Select the elements
+    const imageContainer = document.querySelector('.image-container');
+    const overlay = document.querySelector('.overlay');
+
+    // When mouse enters the image container
+    imageContainer.addEventListener('mouseenter', () => {
+      overlay.style.opacity = '1';
+    });
+
+    // When mouse leaves the image container
+    imageContainer.addEventListener('mouseleave', () => {
+      overlay.style.opacity = '0';
+    });
+
+     const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 3);
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = futureDate - now;
+
+      // Calculate days, hours, minutes, seconds
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Show result in #countdown span
+      document.getElementById("countdown").textContent = 
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+      // If countdown is finished
+      if (distance < 0) {
+        document.getElementById("countdown").textContent = "Expired";
+      }
+    }
+
+    // Update countdown every second
+    setInterval(updateCountdown, 1000);
+
+    // Run immediately on load
+    updateCountdown();
+  </script>
 </body>
 </html>
